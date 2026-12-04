@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="description"content="Keep Notes - A Google Keep inspired note taking application.">
+    <title>Google Keep - Notes</title>
+    <link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="header-icon-button"id="menuButton"title="Main menu"aria-label="Main menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <div class="keep-logo">
+                <div class="keep-logo-icon">
+                    <span class="material-symbols-outlined">lightbulb</span>
+                </div>
+
+                <span class="keep-logo-text">Keep</span>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input type="search"id="searchInput"class="search-input"placeholder="Search"autocomplete="off">
+
+            <button class="clear-search"id="clearSearch"title="Clear search"aria-label="Clear search">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="header-right">
+            <button class="header-icon-button"id="refreshButton"title="Refresh"aria-label="Refresh">
+                <span class="material-symbols-outlined">refresh</span>
+            </button>
+
+            <button class="header-icon-button"id="viewButton"title="Change view"aria-label="Change view">
+                <span class="material-symbols-outlined">view_agenda</span>
+            </button>
+
+            <button class="header-icon-button"
+                id="themeToggleButton"
+                title="Dark mode"
+                aria-label="Toggle dark mode">
+                <span class="material-symbols-outlined" id="themeToggleIcon">
+                dark_mode
+                </span>
+            </button>
+
+            <button class="header-icon-button"id="settingsButton"title="Settings"aria-label="Settings">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+
+            <button class="header-icon-button"title="Google apps"aria-label="Google apps">
+                <span class="material-symbols-outlined">apps</span>
+            </button>
+
+            <div class="user-avatar"title="Account">
+                W
+            </div>
+        </div>
+
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <nav class="sidebar-navigation"aria-label="Main navigation">
+                <button class="nav-item active"data-view="notes"id="notesNav">
+                    <span class="material-symbols-outlined">lightbulb</span>
+                    <span>Notes</span>
+                </button>
+
+                <button class="nav-item"data-view="reminders"id="remindersNav">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span>Reminders</span>
+                </button>
+
+                <button class="nav-item"data-view="labels"id="labelsNav">
+                    <span class="material-symbols-outlined">edit</span>
+                    <span>Edit labels</span>
+                </button>
+
+                <button class="nav-item"data-view="archive"id="archiveNav">
+                    <span class="material-symbols-outlined">archive</span>
+                    <span>Archive</span>
+                </button>
+
+                <button class="nav-item"data-view="trash"id="trashNav">
+                    <span class="material-symbols-outlined">delete</span>
+                    <span>Trash</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">Open-source licenses</div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+            <h1 id="pageTitle">Notes</h1>
+
+            <p id="pageDescription">Create and organize your notes.</p>
+            </div>
+
+            <section class="create-note-section">
+                <form id="noteForm"class="create-note-form">
+                    <div class="note-composer-collapsed"id="collapsedComposer">
+                        <span>Take a note...</span>
+
+                        <div class="composer-shortcuts">
+                            <button type="button"class="composer-icon"title="New checklist"aria-label="New checklist">
+                                <span class="material-symbols-outlined">check_box</span>
+                            </button>
+
+                            <button type="button"class="composer-icon"title="New drawing"aria-label="New drawing">
+                                <span class="material-symbols-outlined">brush</span>
+                            </button>
+
+                            <button type="button"class="composer-icon"title="Add image"aria-label="Add image">
+                                <span class="material-symbols-outlined">image</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="note-composer-expanded"id="expandedComposer">
+                        <input type="text"id="noteTitle"name="noteTitle"placeholder="Title"maxlength="100">
+
+                        <textarea id="noteContent"name="noteContent"placeholder="Take a note..."rows="5"maxlength="1000"required></textarea>
+
+                        <div class="composer-bottom">
+                            <div class="composer-tools">
+
+                                <label class="color-picker"title="Choose note color">
+                                    <span class="material-symbols-outlined">palette</span>
+                                    <input type="color"id="noteColor"value="#ffffff">
+                                </label>
+
+                                <button type="button"class="composer-tool"id="reminderButton"title="Set reminder">
+                                <span class="material-symbols-outlined">notifications</span>
+                                </button>
+
+                                <div class="reminder-picker" id="reminderPicker" hidden>
+                                <label for="noteReminder">Set reminder date and time:</label>
+                                <input type="datetime-local" id="noteReminder" name="noteReminder">
+
+                                <button type="button" id="removeReminderButton">
+                                Remove reminder
+                                </button>
+                                </div>
+
+                                <button type="button"class="composer-tool"title="Archive">
+                                    <span class="material-symbols-outlined">archive</span>
+                                </button>
+                            </div>
+
+                            <div class="composer-actions">
+                                <button type="button"class="close-composer"id="closeComposer">Close</button>
+
+                                <button type="submit"class="add-note-button">Add note</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="notes-section">
+                <div class="section-header">
+                    <h2 id="sectionTitle">Your Notes</h2>
+                    <span id="noteCount"class="note-count">0 notes</span>
+                </div>
+
+                <div id="notesContainer"class="notes-container">
+
+                    <div id="emptyState"class="empty-state">
+                        <span class="material-symbols-outlined">lightbulb</span>
+                        <h3>Notes you add appear here</h3>
+                        <p>Create a note to get started.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="editModal"class="modal"aria-hidden="true">
+        <div class="modal-overlay"id="modalOverlay"></div>
+
+        <div class="modal-content"role="dialog"aria-modal="true"aria-labelledby="editModalTitle">
+            <div class="modal-header">
+                <h2 id="editModalTitle">Edit note</h2>
+
+                <button type="button"class="modal-close"id="closeModalButton"aria-label="Close">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <form id="editNoteForm">
+
+                <input type="hidden"id="editNoteId">
+
+                <div class="form-group">
+                    <label for="editNoteTitle">Title</label>
+                    <input type="text"id="editNoteTitle"maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="editNoteContent">Content</label>
+                    <textarea id="editNoteContent"rows="8"maxlength="1000"required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNoteColor">Note colour</label>
+                    <input type="color"id="editNoteColor"value="#ffffff">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button"class="secondary-button"id="cancelEditButton">Cancel</button>
+                    <button type="submit"class="primary-button">Save</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div id="notification"class="notification"role="alert"aria-live="polite">
+        <span id="notificationMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
